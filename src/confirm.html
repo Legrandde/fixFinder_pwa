@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="../dist/output.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation</title>
+</head>
+<body>
+    <div id="view-booking" class=" view-transition max-w-2xl mx-auto space-y-8 pb-32">
+
+      <!-- Expert Summary -->
+      <div class="bg-white rounded-[2.5rem] p-6 shadow-sm border border-slate-100 flex items-center gap-6">
+        <img src="https://picsum.photos/seed/marcus/200/200" alt="Marcus Sterling" class="w-24 h-24 rounded-2xl object-cover" referrerpolicy="no-referrer" />
+        <div class="space-y-1 flex-1">
+          <div class="flex items-center gap-2">
+            <div class="bg-green-700 text-white text-[8px] font-bold px-2 py-0.5 rounded-full tracking-wider">MEUILLEUR CLASSEMENT</div>
+            <div class="flex items-center gap-1 text-blue-600">
+              <i data-lucide="star" class="w-3 h-3 fill-current"></i>
+              <span class="text-xs font-bold">4.9</span>
+            </div>
+          </div>
+          <h3 class="text-xl font-extrabold text-slate-900">Marcus Sterling</h3>
+          <p class="text-xs text-slate-500 font-medium">Master El ectrician • 12 years exp.</p>
+        </div>
+      </div>
+
+      <!-- Service Details -->
+      <div class="grid grid-cols-2 gap-4 px-2">
+        <div class="space-y-1">
+          <p class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Service</p>
+          <p class="text-sm font-extrabold text-slate-900">Installation de panneau de domotique</p>
+        </div>
+        <div class="space-y-1 text-right">
+          <p class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">TAUX DE BASE</p>
+          <p class="text-sm font-extrabold text-slate-900">12000 FCFA/heus</p>
+        </div>
+      </div>
+
+      <!-- Total Card -->
+      <div class="bg-blue-600 rounded-[2.5rem] p-8 text-white space-y-4 shadow-xl shadow-blue-100 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16"></div>
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-white/10 rounded-xl"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+          <p class="text-[10px] font-bold tracking-widest uppercase opacity-80">Total extimé</p>
+        </div>
+        <div class="space-y-1">
+          <h4 class="text-4xl font-extrabold">42.500 FCFA</h4>
+          <p class="text-[10px] opacity-70">Frais de service et taxes inclus. Aucune charge cachée.</p>
+        </div>
+      </div>
+
+      <!-- Select Date -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between px-2">
+          <h3 class="text-lg font-bold text-slate-900">Selectionner la Date</h3>
+          <span class="text-xs font-bold text-blue-600">Avril 2026</span>
+        </div>
+        <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar" id="date-picker">
+          <button onclick="selectDate(this, 23)" data-date="23" class="date-btn min-w-[70px] py-4 rounded-3xl flex flex-col items-center gap-1 transition-all bg-white text-slate-400 border border-slate-100">
+            <span class="text-[10px] font-bold">Lun</span><span class="text-lg font-extrabold">23</span>
+          </button>
+          <button onclick="selectDate(this, 24)" data-date="24" class="date-btn min-w-[70px] py-4 rounded-3xl flex flex-col items-center gap-1 transition-all bg-blue-600 text-white shadow-lg">
+            <span class="text-[10px] font-bold">MAR</span><span class="text-lg font-extrabold">24</span><div class="w-1 h-1 bg-white rounded-full mt-1"></div>
+          </button>
+          <button onclick="selectDate(this, 25)" data-date="25" class="date-btn min-w-[70px] py-4 rounded-3xl flex flex-col items-center gap-1 transition-all bg-white text-slate-400 border border-slate-100">
+            <span class="text-[10px] font-bold">MER</span><span class="text-lg font-extrabold">25</span>
+          </button>
+          <button onclick="selectDate(this, 26)" data-date="26" class="date-btn min-w-[70px] py-4 rounded-3xl flex flex-col items-center gap-1 transition-all bg-white text-slate-400 border border-slate-100">
+            <span class="text-[10px] font-bold">JEU</span><span class="text-lg font-extrabold">26</span>
+          </button>
+          <button onclick="selectDate(this, 27)" data-date="27" class="date-btn min-w-[70px] py-4 rounded-3xl flex flex-col items-center gap-1 transition-all bg-white text-slate-400 border border-slate-100">
+            <span class="text-[10px] font-bold">VEN</span><span class="text-lg font-extrabold">27</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Arrival Window -->
+      <section class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900 px-2">Fénetre d'arrivé</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <button onclick="selectSlot(this,'Morning')" data-slot="Morning" class="slot-btn p-4 rounded-2xl border flex items-center gap-4 transition-all bg-white border-slate-100">
+            <div class="slot-icon p-2 rounded-xl bg-slate-50 text-blue-600"><i data-lucide="snowflake" class="w-5 h-5"></i></div>
+            <div class="text-left"><p class="slot-label text-xs font-bold text-slate-900">Matin</p><p class="text-[10px] text-slate-400 font-medium">09:00 - 11:00 AM</p></div>
+          </button>
+          <button onclick="selectSlot(this,'Afternoon')" data-slot="Afternoon" class="slot-btn p-4 rounded-2xl border flex items-center gap-4 transition-all bg-blue-50 border-blue-600">
+            <div class="slot-icon p-2 rounded-xl bg-blue-600 text-white"><i data-lucide="zap" class="w-5 h-5"></i></div>
+            <div class="text-left"><p class="slot-label text-xs font-bold text-blue-600">Apres midi</p><p class="text-[10px] text-slate-400 font-medium">01:00 - 03:00 PM</p></div>
+          </button>
+          <button disabled data-slot="Evening" class="slot-btn p-4 rounded-2xl border flex items-center gap-4 transition-all bg-white border-slate-100 opacity-50 grayscale cursor-not-allowed">
+            <div class="p-2 rounded-xl bg-slate-50 text-blue-600"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+            <div class="text-left"><p class="text-xs font-bold text-slate-900">Soir</p><p class="text-[10px] text-slate-400 font-medium">Fully Booked</p></div>
+          </button>
+          <button onclick="selectSlot(this,'Late Night')" data-slot="Late Night" class="slot-btn p-4 rounded-2xl border flex items-center gap-4 transition-all bg-white border-slate-100">
+            <div class="slot-icon p-2 rounded-xl bg-slate-50 text-blue-600"><i data-lucide="snowflake" class="w-5 h-5"></i></div>
+            <div class="text-left"><p class="slot-label text-xs font-bold text-slate-900">Tard dans la nuit</p><p class="text-[10px] text-slate-400 font-medium">07:00 - 09:00 PM</p></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Location -->
+      <div class="bg-slate-100 rounded-3xl p-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="p-3 bg-white rounded-2xl shadow-sm"><i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i></div>
+          <div>
+            <p class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Lieu du service</p>
+            <p class="text-sm font-extrabold text-slate-900">482 Pikine Ave, ak 4B</p>
+          </div>
+        </div>
+        <button class="text-blue-600 text-xs font-extrabold tracking-widest hover:underline">EDIT</button>
+      </div>
+
+      <!-- Confirm Button -->
+      <div class="fixed bottom-0 md:bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40">
+        <button onclick="confirm('voulez-vous effectuer la reservation')" class="confirm-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-3xl shadow-xl shadow-blue-200 flex items-center justify-center gap-2">
+          Confirmer la réservation<i data-lucide="zap" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+</body>
+</html>

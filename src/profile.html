@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../dist/output.css">
+    <title>Profile</title>
+</head>
+<body>
+    <div id="view-profile" class=" view-transition max-w-3xl mx-auto space-y-8 pb-12">
+
+      <!-- Profile Card -->
+      <div class="bg-white rounded-[3rem] p-8 shadow-sm border border-slate-100 text-center space-y-6">
+        <div class="relative inline-block">
+          <div class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-blue-50 mx-auto">
+            <img src="https://picsum.photos/seed/marcus/400/400" alt="Marcus Chen" class="w-full h-full object-cover" referrerpolicy="no-referrer" />
+          </div>
+          <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-green-600 text-white text-[10px] font-bold px-4 py-1.5 rounded-full flex items-center gap-1 shadow-lg whitespace-nowrap">
+            <i data-lucide="zap" class="w-3 h-3 fill-current"></i> VÉRIFIÉ
+          </div>
+        </div>
+        <div class="space-y-2">
+          <h2 class="text-3xl font-extrabold text-slate-900">Marcus Chen</h2>
+          <div class="inline-block bg-green-700 text-white text-[10px] font-bold px-6 py-1.5 rounded-full tracking-wider">Technicien Maître</div>
+        </div>
+        <p class="text-slate-500 text-sm md:text-base leading-relaxed max-w-lg mx-auto">
+          Plus de 12 ans d'expertise dans l'électronique de précision. Spécialisé dans la soudure microscopique et les remplacements d'écrans aux normes OEM.
+        </p>
+        <div class="flex items-center justify-center gap-8 pt-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current"></i>
+            <span class="font-bold text-slate-900">4.9</span>
+            <span class="text-xs text-slate-400">(124 avis)</span>
+          </div>
+          <div class="h-4 w-px bg-slate-200"></div>
+          <div class="flex items-center gap-2 text-slate-600">
+            <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+            <span class="text-sm font-bold">Dakar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <section class="space-y-4">
+        <h3 class="text-xl font-bold text-slate-900 px-2">Services Proposés</h3>
+        <div class="space-y-3">
+          <div class="service-item flex items-center justify-between p-5 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="smartphone" class="w-6 h-6 text-blue-600"></i></div>
+              <div><h4 class="font-bold text-slate-900">Réparation d'écran</h4><p class="text-xs text-slate-400">30-60 min • Pièces d'origine</p></div>
+            </div>
+            <span class="font-bold text-blue-600">$89+</span>
+          </div>
+          <div class="service-item flex items-center justify-between p-5 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="zap" class="w-6 h-6 text-blue-600"></i></div>
+              <div><h4 class="font-bold text-slate-900">Changement de batterie</h4><p class="text-xs text-slate-400">20 min • Haute Capacité</p></div>
+            </div>
+            <span class="font-bold text-blue-600">$45+</span>
+          </div>
+          <div class="service-item flex items-center justify-between p-5 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="droplets" class="w-6 h-6 text-blue-600"></i></div>
+              <div><h4 class="font-bold text-slate-900">Dommages Liquides</h4><p class="text-xs text-slate-400">24-48 h • Diagnostics</p></div>
+            </div>
+            <span class="font-bold text-blue-600">$120+</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slots -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between px-2">
+          <h3 class="text-xl font-bold text-slate-900">Créneaux du jour</h3>
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-green-500"></div>
+            <span class="text-xs font-bold text-green-600">Disponible</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <button class="py-4 rounded-2xl font-bold text-sm bg-blue-600 text-white shadow-lg shadow-blue-100">09:00 AM</button>
+          <button class="py-4 rounded-2xl font-bold text-sm bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors">10:30 AM</button>
+          <button class="py-4 rounded-2xl font-bold text-sm bg-slate-100 text-slate-500 hover:bg-slate-200 transition-colors">11:45 AM</button>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section class="space-y-6">
+        <h3 class="text-xl font-bold text-slate-900 px-2">Avis</h3>
+        <div class="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm space-y-8">
+          <div class="flex flex-col items-center text-center space-y-2">
+            <span class="text-5xl font-extrabold text-slate-900">4.9</span>
+            <div class="flex gap-1">
+              <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current"></i>
+              <i data-lucide="star" class="w-5 h-5 text-blue-600 fill-current opacity-50"></i>
+            </div>
+            <span class="text-xs text-slate-400">124 Avis</span>
+          </div>
+          <div class="space-y-2 max-w-xs mx-auto">
+            <div class="flex items-center gap-3"><span class="text-xs font-bold text-slate-400 w-2">5</span><div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="rating-fill h-full bg-blue-600 rounded-full" style="width:90%"></div></div></div>
+            <div class="flex items-center gap-3"><span class="text-xs font-bold text-slate-400 w-2">4</span><div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="rating-fill h-full bg-blue-600 rounded-full" style="width:8%"></div></div></div>
+            <div class="flex items-center gap-3"><span class="text-xs font-bold text-slate-400 w-2">3</span><div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden"><div class="rating-fill h-full bg-blue-600 rounded-full" style="width:2%"></div></div></div>
+          </div>
+          <!-- Review items -->
+          <div class="space-y-8 pt-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah" alt="Sarah K." class="w-10 h-10 rounded-full bg-slate-100" referrerpolicy="no-referrer" />
+                  <div>
+                    <h5 class="font-bold text-slate-900 text-sm">Sarah K.</h5>
+                    <p class="text-[10px] text-slate-400 font-bold tracking-wider">IL Y A 2 JOURS</p>
+                  </div>
+                </div>
+                <div class="flex gap-0.5">
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed italic">"Marcus a été incroyablement professionnel. Il a remplacé mon écran d'iPhone 14 en moins de 45 minutes et il a l'air comme neuf. Je recommande vivement son attention aux détails."</p>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=David" alt="David L." class="w-10 h-10 rounded-full bg-slate-100" referrerpolicy="no-referrer" />
+                  <div>
+                    <h5 class="font-bold text-slate-900 text-sm">David L.</h5>
+                    <p class="text-[10px] text-slate-400 font-bold tracking-wider">IL Y A 1 SEMAINE</p>
+                  </div>
+                </div>
+                <div class="flex gap-0.5">
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                  <i data-lucide="star" class="w-3 h-3 text-blue-600 fill-current"></i>
+                </div>
+              </div>
+              <p class="text-slate-600 text-sm leading-relaxed italic">"A sauvé mon ordinateur après un café renversé. Diagnostic honnête et prix très corrects. Le service de conciergerie de précision à son meilleur."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Book Button -->
+      <div class="fixed bottom-0 md:bottom-8 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-40">
+        <button onclick="window.location.href='confirm.html'" class="confirm-btn w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-5 rounded-3xl shadow-xl shadow-blue-200">
+          Réserver
+        </button>
+      </div>
+    </div>
+</body>
+</html>

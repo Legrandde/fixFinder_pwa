@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FixFinder</title>
+
+  <link rel="stylesheet" href="../dist/output.css">
+  <link rel="stylesheet" href="./src/styles.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+
+<body class="min-h-screen bg-slate-50 text-slate-900 pb-24 md:pb-0">
+
+  <!-- ===== HEADER ===== -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-100 px-4 py-3 md:px-8">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Left: Menu + Logo -->
+      <div class="flex items-center gap-4">
+        <!-- Back button (hidden on home) -->
+        <button id="back-btn" onclick="goBack()" class="p-2 hover:bg-slate-100 rounded-full transition-colors hidden">
+          <i data-lucide="chevron-right" class="w-6 h-6 text-slate-600 rotate-180"></i>
+        </button>
+        <!-- Burger (mobile, home only) -->
+        <button id="burger-btn" onclick="toggleMenu()" class="p-2 hover:bg-slate-100 rounded-full transition-colors md:hidden">
+          <i data-lucide="menu" class="w-6 h-6 text-blue-600"></i>
+        </button>
+        <h1 id="header-title" onclick="navigateTo('home')" class="text-xl font-extrabold text-blue-700 tracking-tight cursor-pointer">FixFinder</h1>
+      </div>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <button onclick="setTab('home'); navigateTo('home')" data-nav="home" class="text-sm font-semibold transition-colors text-blue-600">Home</button>
+        <button onclick="setTab('map')" data-nav="map" class="text-sm font-semibold transition-colors text-slate-500 hover:text-slate-900">Explore Map</button>
+        <button onclick="setTab('bookings')" data-nav="bookings" class="text-sm font-semibold transition-colors text-slate-500 hover:text-slate-900">Bookings</button>
+        <button onclick="setTab('account')" data-nav="account" class="text-sm font-semibold transition-colors text-slate-500 hover:text-slate-900">Profile</button>
+      </nav>
+
+      <!-- Avatar -->
+      <div class="flex items-center gap-3">
+        <div class="hidden md:block text-right">
+          <p class="text-xs font-semibold text-slate-900">Barry Alhassane</p>
+          <p class="text-[10px] text-slate-500">Premium Member</p>
+        </div>
+        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Barry" alt="User"
+          class="w-10 h-10 rounded-full border-2 border-blue-100 bg-blue-50" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+
+    <!-- Mobile Side Menu Overlay -->
+    <div id="menu-overlay" onclick="closeMenu()" class="menu-overlay fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40 md:hidden hidden"></div>
+    <div id="menu-drawer" class="menu-drawer fixed top-0 left-0 bottom-0 w-3/4 max-w-xs bg-white z-50 p-6 shadow-2xl md:hidden hidden">
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-xl font-extrabold text-blue-700">FixFinder</h2>
+        <button onclick="closeMenu()" class="p-2 hover:bg-slate-100 rounded-full">
+          <i data-lucide="chevron-right" class="w-6 h-6 text-slate-400"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <button onclick="mobileNav('home')" data-mob="home" class="w-full flex items-center gap-4 p-4 rounded-2xl transition-all bg-blue-50 text-blue-600">
+          <i data-lucide="home" class="w-5 h-5"></i><span class="font-bold text-sm tracking-wide">Home</span>
+        </button>
+        <button onclick="mobileNav('map')" data-mob="map" class="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-slate-600 hover:bg-slate-50">
+          <i data-lucide="map" class="w-5 h-5"></i><span class="font-bold text-sm tracking-wide">Explore Map</span>
+        </button>
+        <button onclick="mobileNav('bookings')" data-mob="bookings" class="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-slate-600 hover:bg-slate-50">
+          <i data-lucide="calendar" class="w-5 h-5"></i><span class="font-bold text-sm tracking-wide">Bookings</span>
+        </button>
+        <button onclick="mobileNav('account')" data-mob="account" class="w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-slate-600 hover:bg-slate-50">
+          <i data-lucide="user" class="w-5 h-5"></i><span class="font-bold text-sm tracking-wide">Profile</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="max-w-7xl mx-auto px-4 py-6 md:px-8 md:py-12">
+
+    <!-- ===== HOME VIEW ===== -->
+    <div id="view-home" class="view-transition space-y-10">
+
+      <!-- Hero -->
+      <section class="space-y-6">
+        <div class="space-y-2">
+          <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+            Qu'avez vous besoin de reparer <br /><span class="text-blue-600">aujourd'hui?</span>
+          </h2>
+          <p class="text-slate-500 text-sm md:text-lg max-w-md">Trouvez des experts ceritifier dans votre entoure pour regler vous probleme du quotidients.</p>
+        </div>
+        <div class="relative group max-w-2xl">
+          <div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+            <i data-lucide="search" class="w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"></i>
+          </div>
+          <input type="text" placeholder="Chercher des reparateurs,fournisseurs..."
+            class="w-full bg-white border border-slate-200 rounded-2xl py-4 pl-12 pr-4 text-sm md:text-base shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all" />
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">Top Categories</h3>
+          <button class="text-blue-600 text-xs font-bold hover:underline tracking-widest">Voirr tous</button>
+        </div>
+        <div class="grid grid-cols-4 md:grid-cols-6 gap-4">
+          <!-- Phone -->
+          <button class="cat-btn flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="smartphone" class="w-6 h-6 text-blue-500"></i></div>
+            <span class="text-[10px] md:text-xs font-bold text-slate-500 tracking-wider">Telephone</span>
+          </button>
+          <!-- Car -->
+          <button class="cat-btn flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="car" class="w-6 h-6 text-blue-600"></i></div>
+            <span class="text-[10px] md:text-xs font-bold text-slate-500 tracking-wider">Voiture</span>
+          </button>
+          <!-- AC -->
+          <button class="cat-btn flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="snowflake" class="w-6 h-6 text-blue-400"></i></div>
+            <span class="text-[10px] md:text-xs font-bold text-slate-500 tracking-wider">Climatiseur</span>
+          </button>
+          <!-- Laptop -->
+          <button class="cat-btn flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="laptop" class="w-6 h-6 text-blue-700"></i></div>
+            <span class="text-[10px] md:text-xs font-bold text-slate-500 tracking-wider">Ordinateur</span>
+          </button>
+          <!-- Quick links desktop -->
+          <button class="cat-btn hidden md:flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="droplets" class="w-6 h-6 text-blue-500"></i></div>
+            <span class="text-xs font-bold text-slate-500 tracking-wider">Plomberie</span>
+          </button>
+          <button class="cat-btn hidden md:flex flex-col items-center gap-3 p-4 bg-white rounded-3xl border border-slate-100 shadow-sm hover:shadow-md">
+            <div class="p-3 rounded-2xl bg-blue-50"><i data-lucide="zap" class="w-6 h-6 text-blue-600"></i></div>
+            <span class="text-xs font-bold text-slate-500 tracking-wider">Electricien</span>
+          </button>
+        </div>
+
+        <!-- Mobile Quick Links -->
+        <div class="grid grid-cols-2 gap-4 md:hidden">
+          <button class="flex items-center justify-between p-4 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-full bg-blue-50"><i data-lucide="droplets" class="w-4 h-4 text-blue-500"></i></div>
+              <span class="text-[10px] font-bold text-slate-500 tracking-wider">Plomberie</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+          </button>
+          <button class="flex items-center justify-between p-4 bg-white rounded-3xl border border-slate-100 shadow-sm">
+            <div class="flex items-center gap-3">
+              <div class="p-2 rounded-full bg-blue-50"><i data-lucide="zap" class="w-4 h-4 text-blue-600"></i></div>
+              <span class="text-[10px] font-bold text-slate-500 tracking-wider">Electricien</span>
+            </div>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-300"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Nearby Repairers -->
+      <section class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold text-slate-900">Reparateur a proximiter</h3>
+          <button class="text-blue-600 text-xs font-bold hover:underline tracking-widest">VOIRE TOUS</button>
+        </div>
+
+        <div class="flex overflow-x-auto pb-4 gap-4 no-scrollbar md:grid md:grid-cols-3 md:overflow-visible">
+
+          <!-- Card 1: Marcus — clickable -->
+          <div onclick="window.location.href='./src/profile.html'" class="repairer-card animate-card cursor-pointer min-w-[280px] md:min-w-0 bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm" style="animation-delay:0s">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/marcus/400/300" alt="Marcus Chen" class="card-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+              <div class="absolute top-4 right-4 bg-green-500 text-white text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
+                <i data-lucide="zap" class="w-3 h-3 fill-current"></i> VERIFIER
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">Marcus Chen</h4>
+                <p class="text-sm text-slate-500">Specialiste electronique</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-50">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                  <span class="text-sm font-bold">4.9</span>
+                  <span class="text-xs text-slate-400">(128)</span>
+                </div>
+                <div class="flex items-center gap-1 text-blue-600 font-bold text-sm">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i> 0.8 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Sarah -->
+          <div class="repairer-card animate-card min-w-[280px] md:min-w-0 bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm" style="animation-delay:0.1s">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/sarah/400/300" alt="Sarah Williams" class="card-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+            </div>
+            <div class="p-6 space-y-4">
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">Sarah Williams</h4>
+                <p class="text-sm text-slate-500">Plumbing Expert</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-50">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                  <span class="text-sm font-bold">4.7</span>
+                  <span class="text-xs text-slate-400">(94)</span>
+                </div>
+                <div class="flex items-center gap-1 text-blue-600 font-bold text-sm">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i> 1.2 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: David -->
+          <div class="repairer-card animate-card min-w-[280px] md:min-w-0 bg-white rounded-[2.5rem] overflow-hidden border border-slate-100 shadow-sm" style="animation-delay:0.2s">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://picsum.photos/seed/david/400/300" alt="David Miller" class="card-img w-full h-full object-cover" referrerpolicy="no-referrer" />
+              <div class="absolute top-4 right-4 bg-green-500 text-white text-[10px] font-bold px-3 py-1 rounded-full flex items-center gap-1 shadow-lg">
+                <i data-lucide="zap" class="w-3 h-3 fill-current"></i> VERIFIED
+              </div>
+            </div>
+            <div class="p-6 space-y-4">
+              <div>
+                <h4 class="text-lg font-bold text-slate-900">David Miller</h4>
+                <p class="text-sm text-slate-500">AC Technician</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-50">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current"></i>
+                  <span class="text-sm font-bold">4.8</span>
+                  <span class="text-xs text-slate-400">(210)</span>
+                </div>
+                <div class="flex items-center gap-1 text-blue-600 font-bold text-sm">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i> 2.5 km
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Nearby Map -->
+      <section class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Carte de proximiter</h3>
+        <div class="relative rounded-[2.5rem] overflow-hidden h-64 md:h-96 group">
+          <img src="https://picsum.photos/seed/map/1200/600?grayscale" alt="Map"
+            class="w-full h-full object-cover opacity-80" referrerpolicy="no-referrer" />
+          <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-slate-900/5 transition-colors"></div>
+
+          <!-- Marker -->
+          <div class="animate-bounce-map absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <div class="relative">
+              <div class="bg-blue-600 text-white p-4 rounded-3xl shadow-2xl text-center min-w-[120px]">
+                <p class="text-[10px] font-bold leading-none">12 PROS</p>
+                <p class="text-[10px] font-bold leading-none">PRES DE</p>
+                <p class="text-[10px] font-bold leading-none">VOUS</p>
+              </div>
+              <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-blue-600 rotate-45"></div>
+            </div>
+          </div>
+
+          <!-- View Full Map -->
+          <div class="absolute bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md">
+            <button class="w-full bg-white/90 backdrop-blur-sm hover:bg-white text-blue-600 font-bold py-4 rounded-3xl shadow-lg flex items-center justify-center gap-2 transition-all">
+              <i data-lucide="map" class="w-5 h-5"></i> VOIRE LA CARTE COMPLETE
+            </button>
+          </div>
+        </div>
+      </section>
+    </div><!-- end view-home -->
+
+    <!-- ===== PROFILE VIEW ===== -->
+    
+
+    <!-- ===== BOOKING VIEW ===== -->
+    
+
+  </main>
+
+  <!-- ===== BOTTOM NAV (Mobile) ===== -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-100 px-6 py-3 md:hidden z-50">
+    <div class="flex items-center justify-between max-w-md mx-auto">
+      <button onclick="setTab('home'); navigateTo('home')" data-bottomnav="home" class="flex flex-col items-center gap-1 text-blue-600">
+        <div class="p-2 rounded-2xl bg-blue-50"><i data-lucide="home" class="w-6 h-6"></i></div>
+        <span class="text-[8px] font-bold tracking-widest">ACCEUIL</span>
+      </button>
+      <button onclick="setTab('map')" data-bottomnav="map" class="flex flex-col items-center gap-1 text-slate-400">
+        <div class="p-2 rounded-2xl"><i data-lucide="map" class="w-6 h-6"></i></div>
+        <span class="text-[8px] font-bold tracking-widest">CARTE</span>
+      </button>
+      <button onclick="setTab('bookings')" data-bottomnav="bookings" class="flex flex-col items-center gap-1 text-slate-400">
+        <div class="p-2 rounded-2xl"><i data-lucide="calendar" class="w-6 h-6"></i></div>
+        <span class="text-[8px] font-bold tracking-widest">RESERVATIONS</span>
+      </button>
+      <button onclick="setTab('account')" data-bottomnav="account" class="flex flex-col items-center gap-1 text-slate-400">
+        <div class="p-2 rounded-2xl"><i data-lucide="user" class="w-6 h-6"></i></div>
+        <span class="text-[8px] font-bold tracking-widest">COMPTE</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="./src/script.js"></script>
+</body>
+</html>
